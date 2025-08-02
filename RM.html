@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Solicitud de Inscripción</title>
+</head>
+
+<body>
+  <div class="container">
+    <header>
+      <img src="/formatoSolicitudes/Assets/logo-rm-wide-sm-2.png"
+           alt="Registro Mercantil" width="320" height="45">
+      <h5><strong>Este formato de solicitud es GRATUITO, PROHIBIDO su venta.</strong></h5>
+      <div>
+        <label>Número Formato
+          <input name="correlativo" id="correlativo" value="0" disabled>
+        </label>
+        <label>Código
+          <input value="0" disabled>
+        </label>
+      </div>
+    </header>
+
+    <form action="/formatoSolicitudes/Solicitudes/Pdf_inscp_comerciante_ind_empresa"
+          method="post" enctype="multipart/form-data">
+
+      <h5><strong>SOLICITUD DE INSCRIPCIÓN DE COMERCIANTE INDIVIDUAL Y EMPRESA</strong></h5>
+      <h6><strong>Señor Registrador Mercantil General de la República.</strong></h6>
+
+      <!-- Datos personales -->
+      <section>
+        <label>NIT del comerciante nuevo:
+          <input name="NIT" id="NIT">
+        </label>
+
+        <label>Primer Nombre
+          <input name="P_NOMBRE" id="P_NOMBRE">
+        </label>
+        <label>Segundo Nombre
+          <input name="S_NOMBRE" id="S_NOMBRE">
+        </label>
+        <label>Otro Nombre
+          <input name="O_NOMBRE" id="O_NOMBRE">
+        </label>
+
+        <label>Primer Apellido
+          <input name="P_APELLIDO" id="P_APELLIDO">
+        </label>
+        <label>Segundo Apellido
+          <input name="S_APELLIDO" id="S_APELLIDO">
+        </label>
+        <label>Apellido de Casada
+          <input name="A_CASADA" id="A_CASADA">
+        </label>
+
+        <label>Edad
+          <input name="EDAD" id="EDAD" value="0">
+        </label>
+
+        <label>Estado Civil
+          <select name="ESTADO_CIVIL" id="ESTADO_CIVIL">
+            <option value="">- Seleccione -</option>
+            <option>Soltero</option>
+            <option>Casado</option>
+          </select>
+        </label>
+
+        <label>Nacionalidad
+          <input name="NACIONALIDAD" id="NACIONALIDAD">
+        </label>
+
+        <label>Profesión u Oficio
+          <input name="PROFESION" id="PROFESION">
+        </label>
+        <label>Departamento
+          <input name="DEPARTAMENTO" id="DEPARTAMENTO">
+        </label>
+
+        <label>Residencia
+          <input name="DIRECCION" id="DIRECCION">
+        </label>
+
+        <!-- Documento de identificación -->
+        <fieldset>
+          <legend>Documento de identificación</legend>
+          <label><input type="checkbox" name="PASAPORTE_PER"> Pasaporte</label>
+          <label><input type="checkbox" name="DPI_PER"> DPI</label>
+          <input name="PASAPORTE" id="PASAPORTE" placeholder="Pasaporte">
+          <input name="DPI" id="DPI" placeholder="DPI">
+        </fieldset>
+
+        <label>Teléfono / Celular
+          <input name="TELEFONO" id="TELEFONO">
+        </label>
+        <label>Correo Electrónico
+          <input name="CORREO" id="CORREO" placeholder="ejemplo@gmail.com">
+        </label>
+      </section>
+
+      <!-- Petición -->
+      <h6><strong>Atentamente:</strong></h6>
+      <h5><strong>PIDO:</strong></h5>
+
+      <label><input type="checkbox" name="INSCRI_COMERCIANTE_INDIVIDUAL">
+             Inscripción como comerciante individual</label>
+
+      <label><input type="checkbox" name="INSCRI_EMPRESA">
+             Inscripción de la siguiente empresa:</label>
+      <input name="NOMBRE_PROPIETARIO" id="NOMBRE_PROPIETARIO"
+             placeholder="Nombre del propietario">
+
+      <label>Nombre Comercial
+        <input name="NOMBRE_COMERCIAL" id="NOMBRE_COMERCIAL">
+      </label>
+      <label>Dirección Completa
+        <input name="DIRECCION_COMERCIAL" id="DIRECCION_COMERCIAL">
+      </label>
+      <label>Objeto
+        <textarea name="OBJETO" id="OBJETO" rows="4" maxlength="2000"></textarea>
+      </label>
+
+      <!-- Inicio de actividades -->
+      <fieldset>
+        <legend>Inicio de actividades</legend>
+        <label><input type="checkbox" name="INICIO"> Al iniciar</label>
+        <label><input type="checkbox" name="AL_INSCRIBIRSE"> Al inscribirse</label>
+        <input type="date" name="FECHA_INICIO" id="FECHA_INICIO">
+        <label>Capital (Q)
+          <input name="CAPITAL" id="CAPITAL">
+        </label>
+      </fieldset>
+
+      <!-- Categoría -->
+      <label><input type="checkbox" name="CATEGORIA_UNICA"> Categoría Única</label>
+      <label><input type="checkbox" name="CATEGORIA_SUCURSAL"> Sucursal</label>
+
+      <!-- Datos adicionales -->
+      <label>Administrador / Gerente / Factor
+        <input name="CARGO" id="CARGO">
+      </label>
+      <label>Representante Legal
+        <input name="MUNICIPIO" id="MUNICIPIO">
+      </label>
+      <label>Régimen Matrimonial
+        <input name="REGIMEN_MATRIMONIAL" id="REGIMEN_MATRIMONIAL">
+      </label>
+
+      <label>Nº Registro (si aplica)
+        <input name="REGISTRO_COMERCIANTE" id="REGISTRO_COMERCIANTE">
+      </label>
+      <label>Folio
+        <input name="FOLIO_COMERCIANTE" id="FOLIO_COMERCIANTE" value="0">
+      </label>
+      <label>Libro
+        <input name="LIBRO_COMERCIANTE" id="LIBRO_COMERCIANTE" value="0">
+      </label>
+
+      <label>Empleados a contratar
+        <input name="CANTIDAD_EMPLEADOS" id="CANTIDAD_EMPLEADOS" value="0">
+      </label>
+
+      <label>Fecha
+        <input name="FECHA" id="FECHA" value="26/07/2025 10:49:26" disabled>
+      </label>
+
+      <p><strong>F:</strong> <input></p>
+      <p class="nota">Este documento debe imprimirse en tamaño Oficio.</p>
+
+      <button type="submit">Exportar a PDF</button>
+    </form>
+
+    <footer>
+      <p>&copy; 2025 - Registro Mercantil General de la República</p>
+    </footer>
+  </div>
+</body>
+</html>
